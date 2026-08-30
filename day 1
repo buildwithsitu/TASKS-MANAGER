@@ -1,0 +1,21 @@
+tasks = []
+running = True
+
+while running:
+    print("===== TASK MANAGER =====")
+    print("1. Add Task")
+    print("2. View Tasks")
+    print("3. Exit")
+
+    choice = input("Choose: ")
+
+    if choice == "1":
+        tasks.append(input("Enter your task: "))
+
+    elif choice == "2":
+        for i in range(len(tasks)):
+            print(i + 1, tasks[i])
+
+    elif choice == "3":
+        print("Goodbye!")
+        running = False
