@@ -18,8 +18,14 @@ while running:
             print(i + 1, tasks[i])
 
     elif choice == "3":
-        task_number = int(input("enter the task number to delete:"))
+        try:
+            task_number = int(input("enter the task number to delete:"))
+        except ValueError:
+            print("Please enter a number!")
+            continue
+
         index = task_number - 1
+
         if index >= 0 and index < len(tasks):
             tasks.pop(index)
             print("Task deleted!")
@@ -29,3 +35,5 @@ while running:
     elif choice == "4":
         print("Goodbye!")
         running = False
+    else:
+        print("Invalid choice! Please choose 1-4.")
